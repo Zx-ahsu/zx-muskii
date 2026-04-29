@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starbucks Virtual Shop</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="showSection('welcome')">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/Starbucks_Corporation_Logo_2011.svg/1200px-Starbucks_Corporation_Logo_2011.svg.png" alt="Starbucks" class="logo-img" />
+        <span class="logo-text">Starbucks</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#" onclick="showSection('welcome')">Home</a>
+        <a href="#" onclick="showSection('menu')">Menu</a>
+        <a href="#" onclick="filterByTemp('hot')">Hot Coffees</a>
+        <a href="#" onclick="filterByTemp('cold')">Cold Coffees</a>
+      </div>
+      <div class="nav-right">
+        <div class="cart-icon" onclick="toggleCart()">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" onclick="showSection('welcome'); closeMobileMenu()">Home</a>
+      <a href="#" onclick="showSection('menu'); closeMobileMenu()">Menu</a>
+      <a href="#" onclick="filterByTemp('hot'); closeMobileMenu()">Hot Coffees</a>
+      <a href="#" onclick="filterByTemp('cold'); closeMobileMenu()">Cold Coffees</a>
+    </div>
+  </nav>
+
+  <!-- WELCOME / VIRTUAL SHOP ENTRANCE -->
+  <section class="welcome-section" id="welcomeSection">
+    <div class="welcome-hero">
+      <div class="welcome-overlay"></div>
+      <div class="welcome-content">
+        <h1 class="welcome-title">Welcome to<br /><span>Starbucks</span></h1>
+        <p class="welcome-subtitle">Step into our virtual shop and explore the world of handcrafted beverages</p>
+        <button class="enter-btn" onclick="showSection('shop-tour')">
+          <i class="fas fa-door-open"></i> Enter the Shop
+        </button>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <i class="fas fa-mug-hot"></i>
+        <h3>Hot Coffees</h3>
+        <p>Handcrafted espressos, lattes, cappuccinos & more</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-snowflake"></i>
+        <h3>Cold Coffees</h3>
+        <p>Refreshing frappuccinos, iced lattes & cold brews</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-star"></i>
+        <h3>Seasonal Specials</h3>
+        <p>Limited-time favorites crafted for every season</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-heart"></i>
+        <h3>Made for You</h3>
+        <p>Customizable drinks tailored to your taste</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP TOUR / VIRTUAL VISIT -->
+  <section class="shop-tour-section hidden" id="shopTourSection">
+    <div class="shop-panorama">
+      <div class="shop-overlay"></div>
+      <div class="shop-interior">
+        <h2>Inside Our Shop</h2>
+        <p>Experience the warmth and aroma of freshly brewed coffee</p>
+        <div class="shop-areas">
+          <div class="shop-area" onclick="filterByTemp('hot'); showSection('menu')">
+            <div class="area-icon"><i class="fas fa-mug-hot"></i></div>
+            <h3>Hot Bar</h3>
+            <p>Espressos, Lattes, Cappuccinos</p>
+          </div>
+          <div class="shop-area" onclick="filterByTemp('cold'); showSection('menu')">
+            <div class="area-icon"><i class="fas fa-glass-water"></i></div>
+            <h3>Cold Bar</h3>
+            <p>Frappuccinos, Iced Coffees, Cold Brews</p>
+          </div>
+          <div class="shop-area" onclick="showSection('menu')">
+            <div class="area-icon"><i class="fas fa-list"></i></div>
+            <h3>Full Menu</h3>
+            <p>Browse our complete collection</p>
+          </div>
+        </div>
+        <button class="browse-btn" onclick="showSection('menu')">
+          <i class="fas fa-coffee"></i> Browse Full Menu
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section class="menu-section hidden" id="menuSection">
+    <div class="menu-header">
+      <h2>Our Menu</h2>
+      <p>Handcrafted beverages made just for you</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs">
+      <button class="tab-btn active" onclick="filterCategory('all', this)">All</button>
+      <button class="tab-btn" onclick="filterCategory('espresso', this)">Espresso</button>
+      <button class="tab-btn" onclick="filterCategory('latte', this)">Lattes</button>
+      <button class="tab-btn" onclick="filterCategory('cappuccino', this)">Cappuccino</button>
+      <button class="tab-btn" onclick="filterCategory('mocha', this)">Mocha</button>
+      <button class="tab-btn" onclick="filterCategory('macchiato', this)">Macchiato</button>
+      <button class="tab-btn" onclick="filterCategory('frappuccino', this)">Frappuccino</button>
+      <button class="tab-btn" onclick="filterCategory('cold-brew', this)">Cold Brew</button>
+      <button class="tab-btn" onclick="filterCategory('iced', this)">Iced</button>
+    </div>
+
+    <!-- Temperature Filter -->
+    <div class="temp-filter">
+      <button class="temp-btn active" id="tempAll" onclick="filterByTemp('all')">
+        <i class="fas fa-th"></i> All
+      </button>
+      <button class="temp-btn" id="tempHot" onclick="filterByTemp('hot')">
+        <i class="fas fa-fire"></i> Hot
+      </button>
+      <button class="temp-btn" id="tempCold" onclick="filterByTemp('cold')">
+        <i class="fas fa-snowflake"></i> Cold
+      </button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Dynamically populated -->
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-overlay hidden" id="productModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-body">
+        <div class="modal-image">
+          <img id="modalImage" src="" alt="" />
+          <span class="modal-badge" id="modalBadge"></span>
+        </div>
+        <div class="modal-info">
+          <h2 id="modalName"></h2>
+          <div class="modal-meta">
+            <span class="modal-category" id="modalCategory"></span>
+            <span class="modal-temp" id="modalTemp"></span>
+          </div>
+          <p class="modal-description" id="modalDescription"></p>
+          <div class="modal-details">
+            <div class="detail-item">
+              <i class="fas fa-ruler-vertical"></i>
+              <div>
+                <strong>Sizes</strong>
+                <span id="modalSizes"></span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-fire-flame-curved"></i>
+              <div>
+                <strong>Calories</strong>
+                <span id="modalCalories"></span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-leaf"></i>
+              <div>
+                <strong>Ingredients</strong>
+                <span id="modalIngredients"></span>
+              </div>
+            </div>
+          </div>
+          <div class="modal-price-row">
+            <span class="modal-price" id="modalPrice"></span>
+            <div class="modal-qty">
+              <button onclick="changeModalQty(-1)"><i class="fas fa-minus"></i></button>
+              <span id="modalQty">1</span>
+              <button onclick="changeModalQty(1)"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+          <button class="add-to-cart-btn" id="modalAddBtn" onclick="addFromModal()">
+            <i class="fas fa-shopping-bag"></i> Add to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay hidden" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-bag"></i> Your Bag</h3>
+      <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Dynamically populated -->
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax (8%)</span>
+          <span id="cartTax">$0.00</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">
+        <i class="fas fa-credit-card"></i> Checkout
+      </button>
+      <button class="clear-cart-btn" onclick="clearCart()">Clear Bag</button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast hidden" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/Starbucks_Corporation_Logo_2011.svg/1200px-Starbucks_Corporation_Logo_2011.svg.png" alt="Starbucks" class="footer-logo" />
+        <p>Inspiring and nurturing the human spirit — one person, one cup and one neighborhood at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#" onclick="showSection('welcome')">Home</a>
+        <a href="#" onclick="showSection('menu')">Menu</a>
+        <a href="#" onclick="filterByTemp('hot')">Hot Coffees</a>
+        <a href="#" onclick="filterByTemp('cold')">Cold Coffees</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Starbucks Virtual Shop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
