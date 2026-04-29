@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-coffee-50 text-coffee-950 font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-coffee-800 text-white px-6 py-3 rounded-lg font-medium
+           hover:bg-coffee-900 transition-all duration-200
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-coffee-200 text-coffee-900 px-6 py-3 rounded-lg font-medium
+           hover:bg-coffee-300 transition-all duration-200
+           active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply border-2 border-coffee-800 text-coffee-800 px-6 py-3 rounded-lg font-medium
+           hover:bg-coffee-800 hover:text-white transition-all duration-200
+           active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-coffee-200 rounded-lg
+           focus:outline-none focus:ring-2 focus:ring-coffee-500 focus:border-transparent
+           bg-white text-coffee-900 placeholder:text-coffee-400
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-md hover:shadow-xl
+           transition-all duration-300 overflow-hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-coffee-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-coffee-400 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-coffee-600;
+}
